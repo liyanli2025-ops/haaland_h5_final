@@ -1,0 +1,2056 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- ===== HEAD ===== -->
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/>
+<title>快跑，哈兰德来了！</title>
+<!-- 分享配置：朋友圈分享图 200x200 -->
+<meta name="description" content="他是2026世界杯最贵的脑袋，身价2亿、24岁300球；也是中国网友最新的“哈宝”——从王老吉到挪威的森林，一次教科书级的反差出圈。"/>
+<meta itemprop="name" content="快跑，哈兰德来了！"/>
+<meta itemprop="description" content="他是2026世界杯最贵的脑袋，身价2亿、24岁300球；也是中国网友最新的“哈宝”——从王老吉到挪威的森林，一次教科书级的反差出圈。"/>
+<meta itemprop="image" content="./share_v1.png"/>
+<meta property="og:title" content="快跑，哈兰德来了！"/>
+<meta property="og:description" content="他是2026世界杯最贵的脑袋，身价2亿、24岁300球；也是中国网友最新的“哈宝”——从王老吉到挪威的森林，一次教科书级的反差出圈。"/>
+<meta property="og:image" content="./share_v1.png"/>
+<meta property="og:image:secure_url" content="./share_v1.png"/>
+<meta property="og:type" content="article"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="快跑，哈兰德来了！"/>
+<meta name="twitter:description" content="他是2026世界杯最贵的脑袋，身价2亿、24岁300球；也是中国网友最新的“哈宝”——从王老吉到挪威的森林，一次教科书级的反差出圈。"/>
+<meta name="twitter:image" content="./share_v1.png"/>
+<link rel="image_src" href="./share_v1.png"/>
+<script src="./tailwind.js"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{bg:'#F5F6F8',ink:'#0B1220',muted:'#6B7280',accent:'#6CABDD',border:'#E5E7EB'},
+  fontFamily:{sans:['"PingFang SC"','"Hiragino Sans GB"','"Microsoft YaHei"','"Noto Sans SC"','Inter','system-ui','sans-serif'],display:['Oswald','"Bebas Neue"','Impact','"PingFang SC"','sans-serif'],serif:['"Source Han Serif SC"','"Source Han Serif CN"','"Noto Serif SC"','"Songti SC"','"STSong"','"SimSun"','serif'],mono:['"JetBrains Mono"','"SF Mono"','Menlo','Consolas','monospace']}
+}}}
+</script>
+<style>
+/* 思源宋体子集化字体：标题 + 正文统一字形（仅打包页面用到的 ~574字，单字重约100KB） */
+@font-face{
+  font-family:'Source Han Serif SC';
+  font-style:normal;
+  font-weight:500 700;
+  font-display:swap;
+  src:url('./fonts/SourceHanSerifSC-Bold.subset.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Source Han Serif SC';
+  font-style:normal;
+  font-weight:800 900;
+  font-display:swap;
+  src:url('./fonts/SourceHanSerifSC-Heavy.subset.woff2') format('woff2');
+}
+/* Oswald字体：体育杂志风格窄高数字，Mac默认无装手机更没装，必须 @font-face加载（21KB latin子集） */
+@font-face{
+  font-family:'Oswald';
+  font-style:normal;
+  font-weight:200 800;
+  font-display:swap;
+  src:url('./fonts/Oswald-latin.woff2') format('woff2');
+}
+/* 章节标题字体跨平台增强：思源宋体加载完成前，先用系统宋体显示，
+   通过 -webkit-text-stroke给宋体大标题做笔画合成加粗，避免fallback时太细 */
+h2.font-serif.font-black,
+h2.hero-kpi-h2{
+  -webkit-text-stroke: 0.6px currentColor;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1;
+  letter-spacing: 0.01em;
+}
+h2.font-serif.font-black .text-accent{
+  -webkit-text-stroke: 0.6px #6CABDD;
+}
+/* 桌面端字体已足够粗，关掉笔画合成避免"糊"的感觉 */
+@media (min-width: 768px){
+  h2.font-serif.font-black,
+  h2.hero-kpi-h2{ -webkit-text-stroke-width: 0.3px; }
+}
+</style>
+</head>
+<body class="bg-bg text-ink font-sans overflow-x-hidden antialiased">
+
+<!-- 顶部进度条 -->
+<div id="progress" class="fixed top-0 left-0 h-[3px] bg-accent z-[100]" style="width:0%"></div>
+
+<!-- 右侧锚点 -->
+<nav id="dots" class="hidden md:flex flex-col gap-3 fixed right-6 top-1/2 -translate-y-1/2 z-50">
+  <a href="#hero" class="dot" data-i="0"></a>
+  <a href="#ch03" class="dot" data-i="1"></a>
+  <a href="#ch01" class="dot" data-i="2"></a>
+  <a href="#ch02" class="dot" data-i="3"></a>
+  <a href="#ch04" class="dot" data-i="4"></a>
+  <a href="#ch05" class="dot" data-i="5"></a>
+  <a href="#ch06" class="dot" data-i="6"></a>
+</nav>
+
+<div class="mx-auto" style="max-width:1440px">
+
+<!-- ===== HTML ===== -->
+<!-- FILE:index.html -->
+
+<!-- ============ HERO · 滚动驱动视频 (Scrollytelling) ============ -->
+<section id="hero" class="hero-story" aria-label="哈兰德起脚滚动叙事">
+  <div class="hero-sticky" data-stage>
+    <!-- 舞台层 -->
+    <div class="painting-frame" aria-hidden="true">
+      <!-- 滚动驱动帧序列（从 hero_kick.mp4 切出的 97 张 JPG，零解码开销，丝滑无卡顿） -->
+      <canvas class="frame-canvas" data-frame-canvas></canvas>
+      <canvas class="sequence-canvas" data-sequence-canvas></canvas>
+
+      <!-- 视差/光效层 -->
+      <div class="depth-layer depth-layer--back"></div>
+      <div class="depth-layer depth-layer--mid"></div>
+      <div class="depth-layer depth-layer--front"></div>
+      <div class="light-sweep"></div>
+      <div class="grain"></div>
+
+      <!-- 全屏暗调遮罩，让白色文字可读 -->
+      <div class="hero-shade"></div>
+
+      <!-- 漫画焦点层：滚动到末段时背景模糊+暗化，主体人物特写从底部浮出（漫画分镜效果） -->
+      <!-- sharp 是原图（贴底定位 = 视频末帧人物位置），上叠一张局部模糊 PNG（只覆盖左侧红衣人物）
+           关键：sharp 和 blur 包在同一个 wrapper 里，blur 用 inset:0 + 100%/100% 继承 wrapper 尺寸，
+           保证两张图像素级 100% 对齐，绝无亚像素错位导致的鬼影。 -->
+      <div class="hero-focus" data-hero-focus>
+        <div class="hero-focus-wrap">
+          <img class="hero-focus-sharp" src="./assets/hero_shoot.png" alt="哈兰德射门特写" />
+          <img class="hero-focus-blur-overlay" src="./assets/hero_shoot_blur_left.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 腾讯新闻·栏目 logo（顶部居中） -->
+    <div class="absolute left-1/2 -translate-x-1/2 z-[40] flex items-center" style="top:calc(env(safe-area-inset-top) + 18px)">
+      <img src="./assets/logo_qqnews_shudu.png" alt="腾讯新闻·数读" width="386" height="30" style="height:30px;width:386px;max-width:none;display:block;flex-shrink:0;object-fit:contain;filter:brightness(0) invert(1)"/>
+    </div>
+
+    <!-- top header（与原版保持一致） -->
+    <div class="hero-topbar">
+      <div class="font-display tracking-[.2em] text-sm hidden md:block">哈兰德 × 中国互联网</div>
+      <div class="font-mono text-sm opacity-70 hidden md:block">ISSUE 09 · 2026.06.23</div>
+    </div>
+
+    <!-- 大标题（t=0~0.55 显示，之后渐隐） -->
+    <div class="hero-title" data-hero-title>
+      <h1 class="font-serif font-black text-white tracking-tight hero-title-h1" style="font-size:clamp(52px,9.5vw,144px);line-height:1.08">
+        <span class="block mb-4">快跑，</span>
+        <span class="block"><span class="text-accent">哈兰德</span>来了！</span>
+      </h1>
+      <p class="font-serif text-white max-w-xl text-[16px] md:text-lg leading-[1.8] mt-6 hero-title-p">
+        他是2026世界杯<strong class="text-white">最贵的脑袋</strong>，身价2亿欧元、24岁就打入职业生涯第 <strong class="text-accent">300</strong> 个进球；他也是中国网友最新的"宝" —— 从王老吉代言到《挪威的森林》，1米95的挪威大汉在中文互联网完成了一次教科书级的<strong class="text-white">反差出圈</strong>。
+      </p>
+    </div>
+
+    <!-- 「他是哈兰德」+ KPI 数据：与首屏 H1+P 同位置 同左对齐结构 -->
+    <div class="hero-kpi-block" data-hero-kpi-block>
+      <h2 class="hero-kpi-h2 font-serif font-black" data-hero-kpi-h2 style="line-height:1.08">
+        <!-- 占位空行：与首屏 H1 "快跑，/哈兰德来了！" 两行结构对齐，保证下方 KPI 的纵坐标 = 摘要 P 的纵坐标 -->
+        <span class="block mb-4" aria-hidden="true" style="visibility:hidden">·</span>
+        <span class="block"><span class="text-accent">他是</span>哈兰德</span>
+      </h2>
+      <div class="hero-kpi" data-hero-kpi>
+        <div class="hero-kpi-grid grid grid-cols-2 gap-y-5 gap-x-8">
+          <div class="kpi"><div class="kpi-num" data-n="195" data-suf="cm">0</div><div class="kpi-lab">身高</div></div>
+          <div class="kpi"><div class="kpi-num" data-n="36.9" data-suf="km/h" data-dec="1">0</div><div class="kpi-lab">最高时速</div></div>
+          <div class="kpi"><div class="kpi-num" data-n="300" data-suf="+">0</div><div class="kpi-lab">职业生涯进球</div></div>
+          <div class="kpi"><div class="kpi-num" data-n="2" data-suf="亿欧元">0</div><div class="kpi-lab">市场身价</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 滚动提示（t=0 时显示） -->
+    <div class="hero-scroll-hint" data-hero-hint>
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M10 3v17m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="text-xs tracking-[.3em]">向下滑动 · SCROLL</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH.03 表情包（已上移为第一章） ============ -->
+<section id="ch03" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <div class="md:grid md:grid-cols-12 md:gap-8 items-center">
+    <!-- 文字 -->
+    <div class="md:col-span-5">
+      <div class="ch-eyebrow"><span class="bar"></span>第一章 · 表情包顶流</div>
+      <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+        球技很重要，<br/><span class="text-accent">好笑</span>更是王道
+      </h2>
+      <p class="mt-4 md:mt-5 font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85">
+        <strong>世界杯</strong>刚开哨，一个挪威人的表情包就刷爆了全网——比赛日的高光集锦还没看，他<strong>对镜头喊"怕上火喝王老吉"</strong>的视频已经引发关注。一个长相平平的北欧小伙，怎么就成了中文互联网的<strong>新晋顶流</strong>？
+      </p>
+    </div>
+
+    <!-- 图片区 -->
+    <div class="md:col-span-7 mt-6 md:mt-0">
+      <div class="meme-collage">
+      <div class="fx-wrap meme-card meme-card--hero" id="fxWALOVI" data-save-src="walovi_wanglaoji_clip.mp4" data-save-name="haaland-wanglaoji.mp4">
+        <img src="walovi_wanglaoji_clip_static.jpg" alt="王老吉" class="w-full h-auto object-cover fx-static"/>
+        <video class="w-full h-auto object-cover fx-video" muted playsinline webkit-playsinline preload="auto" autoplay loop>
+          <source src="walovi_wanglaoji_clip.mp4" type="video/mp4"/>
+        </video>
+        <div class="hot-topic-caption"><span class="tag-boom">爆</span><em>#哈宝真的知道什么是上火吗#</em></div>
+      </div>
+          <div class="fx-wrap meme-card meme-card--water" id="fxWater" data-save-src="walovi_water_clip_v2.mp4" data-save-name="haaland-water.mp4">
+            <img src="walovi_water_clip_v2_static.jpg" alt="代言人偷喝水" class="w-full aspect-square object-cover fx-static"/>
+            <video class="w-full aspect-square object-cover fx-video" muted playsinline webkit-playsinline preload="auto" autoplay loop>
+              <source src="walovi_water_clip_v2.mp4" type="video/mp4"/>
+            </video>
+            <div class="hot-topic-caption"><span class="tag-hot">热</span><em>#都市传说：哈兰德吃小孩还吞高铁#</em></div>
+          </div>
+          <div class="fx-wrap meme-card meme-card--zen" id="fxZen" data-save-src="walovi_water_clip.mp4" data-save-name="haaland-zen.mp4">
+            <img src="walovi_water_clip_static.jpg" alt="盘腿庆祝" class="w-full aspect-square object-cover fx-static"/>
+            <video class="w-full aspect-square object-cover fx-video" muted playsinline webkit-playsinline preload="auto" autoplay loop>
+              <source src="walovi_water_clip.mp4" type="video/mp4"/>
+            </video>
+            <div class="hot-topic-caption"><span class="tag-new">新</span><em>#进球后盘腿打坐，足坛第一禅师#</em></div>
+          </div>
+          <div class="fx-wrap meme-card meme-card--rowing" id="fxRowing" data-save-src="haaland_rowing_4s.mp4" data-save-name="haaland-rowing.mp4">
+            <img src="haaland_rowing_4s_static.jpg" alt="哈兰德带头划船" class="w-full aspect-video md:aspect-square object-cover fx-static"/>
+            <video class="w-full aspect-video md:aspect-square object-cover fx-video" muted playsinline webkit-playsinline preload="auto" autoplay loop>
+              <source src="haaland_rowing_4s.mp4" type="video/mp4"/>
+            </video>
+            <div class="hot-topic-caption"><span class="tag-new">新</span><em>#哈兰德带头划船#</em></div>
+          </div>
+      </div>
+      <div class="meme-save-note">以上动图均可长按保存</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ CH.01 身体素质 · 交互人物剪影（实为第二章） ============ -->
+<section id="ch01" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <div class="grid md:grid-cols-12 gap-5 md:gap-8 relative items-center">
+    <!-- 左侧文字 -->
+    <div class="md:col-span-5 relative z-10 ch-fade-in" data-ch-fade>
+      <div class="ch-eyebrow"><span class="bar"></span>第二章 · 身体天赋</div>
+      <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+        这体格踢球<br/>是<span class="text-accent">降维打击</span>吧？
+      </h2>
+      <p class="mt-4 md:mt-5 text-ink/80 leading-[1.75] text-[16px] md:text-[17px] font-serif">
+        如果你觉得他的爆火是个意外，那一定是对他的实力认识不足。哈兰德的硬件配置简直就是 —— <strong>F1引擎装进了重型装甲车</strong>。
+      </p>
+
+      <div class="danmu-row mt-4 md:mt-5">
+        <span class="danmu danmu-w danmu-info" data-info="5 岁立定跳远 <strong>1.63m</strong>，同年龄组<strong>世界纪录</strong>。">5岁就破世界纪录，我5岁在玩泥巴</span>
+        <span class="danmu danmu-w danmu-info" data-info="60 米冲刺 <strong>6.64秒</strong>，比世界纪录仅慢 <strong>0.3秒</strong>。">1米95冲过来动一下就是工伤</span>
+      </div>
+      <div id="danmuInfoBox" class="danmu-info-box" style="display:none"></div>
+    </div>
+
+    <!-- 右侧 三人同屏双轴对比 -->
+    <div class="md:col-span-7 relative">
+      <div class="compare-panel" aria-label="哈兰德、姆巴佩、C罗身体数据对比">
+        <div class="compare-axis compare-axis--height" aria-hidden="true">
+          <div class="axis-title">身高/cm</div>
+          <span style="--p:100%">200</span>
+          <span style="--p:66%">190</span>
+          <span style="--p:33%">180</span>
+          <span style="--p:0%">170</span>
+        </div>
+        <div class="compare-stage">
+          <div class="compare-gridline" style="--p:100%"></div>
+          <div class="compare-gridline" style="--p:66%"></div>
+          <div class="compare-gridline" style="--p:33%"></div>
+          <div class="compare-gridline" style="--p:0%"></div>
+          <div class="compare-person compare-person--haaland" style="--x:22%;--h:97.5%">
+            <img src="haaland_figure_cartoon.png" alt="哈兰德卡通形象"/>
+          </div>
+          <div class="compare-person compare-person--ronaldo" style="--x:53%;--h:93.5%">
+            <img src="assets/ronaldo_figure_cartoon_v2.png" alt="C罗卡通形象"/>
+          </div>
+          <div class="compare-person compare-person--mbappe" style="--x:84%;--h:89%">
+            <img src="assets/mbappe_figure_cartoon_v2.png" alt="姆巴佩卡通形象"/>
+          </div>
+          <div class="compare-x-axis" aria-hidden="true">
+            <div class="axis-title">体重/kg</div>
+            <span style="--x:0%">100</span>
+            <span style="--x:33%">90</span>
+            <span style="--x:66%">80</span>
+            <span style="--x:100%">70</span>
+          </div>
+          <div class="compare-metrics">
+            <div class="compare-metric-card" style="--x:22%;--card-accent:#6CABDD;--card-tint:rgba(108,171,221,.12)">
+              <strong>哈兰德</strong>
+              <ul>
+                <li>身高·<b>195cm</b></li>
+                <li>体重·<b>94kg</b></li>
+                <li>体脂·<b>5–9%</b></li>
+                <li>最高时速·<b>36.9km/h</b></li>
+                <li>60米·<b>6.64s</b></li>
+              </ul>
+            </div>
+            <div class="compare-metric-card" style="--x:53%;--card-accent:#0B1220;--card-tint:rgba(11,18,32,.08)">
+              <strong>C罗</strong>
+              <ul>
+                <li>身高·<b>187cm</b></li>
+                <li>体重·<b>83kg</b></li>
+                <li>体脂·<b>7%</b></li>
+                <li>最高时速·<b>34.0km/h</b></li>
+                <li>60米·<b>6.62s</b></li>
+              </ul>
+            </div>
+            <div class="compare-metric-card" style="--x:84%;--card-accent:#6B7280;--card-tint:rgba(107,114,128,.10)">
+              <strong>姆巴佩</strong>
+              <ul>
+                <li>身高·<b>178cm</b></li>
+                <li>体重·<b>73kg</b></li>
+                <li>体脂·<b>8–10%</b></li>
+                <li>最高时速·<b>38.0km/h</b></li>
+                <li>60米·<b>6.50s</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="compare-axis compare-axis--speed" aria-hidden="true">
+          <div class="axis-title">最高时速/km/h</div>
+          <span style="--p:100%">38</span>
+          <span style="--p:75%">37</span>
+          <span style="--p:50%">36</span>
+          <span style="--p:25%">35</span>
+          <span style="--p:0%">34</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ CH.02 成绩档案 ============ -->
+<section id="ch02" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <!-- 标题 -->
+  <div class="mb-6 md:mb-8">
+    <div class="ch-eyebrow"><span class="bar"></span>第三章 · 数据狂魔</div>
+    <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+      进球机器<br>8年<span class="text-accent">身价翻2000倍</span>
+    </h2>
+  </div>
+
+  <!-- 章节导语 -->
+  <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85 max-w-3xl mb-4 md:mb-6">
+    把哈兰德的简历摊开，就是一份"<strong>破纪录清单</strong>"。
+  </p>
+  <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85 max-w-3xl mb-6 md:mb-8">
+    欧冠生涯<strong>前3场</strong>轰下6球；登陆英超首个赛季就打入 <strong>36球</strong>，刷新单赛季纪录；2025/26赛季再拿 <strong>27球</strong>，<strong class="text-accent">第三次</strong>捧起金靴 —— 整个英超历史，只有亨利和萨拉赫站在他前面。
+  </p>
+
+  <!-- 进球数据 - 5 列横向 -->
+  <div class="font-mono text-sm text-accent tracking-[.3em] mb-3 md:mb-4">01 · GOAL MACHINE进球机器</div>
+  <div class="goal-grid">
+    <div class="goal-cell">
+      <div class="goal-num" data-n="207" data-suf="场">0</div>
+      <div class="goal-sub"><span class="font-display text-accent text-2xl" data-n="172">0</span> 球</div>
+      <div class="goal-lab">曼城 / 出场</div>
+    </div>
+    <div class="goal-cell">
+      <div class="goal-num" data-n="58" data-suf="场">0</div>
+      <div class="goal-sub"><span class="font-display text-accent text-2xl" data-n="57">0</span> 球</div>
+      <div class="goal-lab">欧冠 · 场均近1球</div>
+    </div>
+    <div class="goal-cell">
+      <div class="goal-num" data-n="125" data-suf="场">0</div>
+      <div class="goal-sub"><span class="font-display text-accent text-2xl" data-n="112">0</span> 球</div>
+      <div class="goal-lab">英超 · 追赶希勒</div>
+    </div>
+    <div class="goal-cell hl">
+      <div class="goal-num" data-n="2" data-suf="场">0</div>
+      <div class="goal-sub"><span class="font-display text-accent text-2xl" data-n="4">0</span> 球</div>
+      <div class="goal-lab">2026世界杯</div>
+    </div>
+  </div>
+
+  <!-- 英超追赶希勒 进度条 -->
+  <div class="mt-6 md:mt-8 max-w-3xl">
+    <div class="flex items-baseline justify-between text-sm font-mono text-muted tracking-widest mb-1">
+      <span>追赶英超历史射手王 · 希勒260球</span>
+      <span class="text-accent">43%</span>
+    </div>
+    <div class="chase-track">
+      <div class="chase-fill" style="--w:43%"></div>
+      <div class="chase-tick" style="left:43%"><span>哈兰德 · 112</span></div>
+      <div class="chase-end"><span>260</span></div>
+    </div>
+  </div>
+
+  <!-- 进球数据后的小结：承上启下，引出身价飞跃 -->
+  <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85 max-w-3xl mt-20 md:mt-28">
+    24岁，职业生涯破 <strong>300球</strong>，金球奖热门候选；2026年率挪威时隔 <strong>28年</strong>重返世界杯，<strong>首秀就梅开二度</strong>。
+  </p>
+
+  <!-- 02 转会身价飞跃 -->
+  <div class="mt-20 md:mt-28">
+    <div class="flex items-baseline mb-3 md:mb-4">
+      <div class="font-mono text-sm text-accent tracking-[.3em]">02 · TRANSFER VALUE身价飞跃</div>
+    </div>
+    <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/80 max-w-2xl mt-3 md:mt-4 mb-4 md:mb-5">
+      从家乡<strong>挪威小城布吕讷</strong>一万欧的"试用工"，到2亿欧的世界第一身价 —— 8年，<strong class="text-accent">翻了2000倍</strong>。
+    </p>
+    <!-- 阶梯式横条 -->
+    <div class="value-ladder">
+      <!-- 表头：让用户明确"年份 · 俱乐部"和"身价" -->
+      <div class="value-row vr-head" aria-hidden="true">
+        <div class="vr-left"><div class="vr-sub vr-head-text">年份 · 效力俱乐部</div></div>
+        <div class="vr-bar vr-head-bar"></div>
+        <div class="vr-num vr-head-text" style="text-align:right">身价（欧元）</div>
+      </div>
+      <div class="value-row" data-w="0.05">
+        <div class="vr-left"><div class="vr-sub">2017 · 布吕讷（挪威）</div></div>
+        <div class="vr-bar"><div class="vr-fill"></div></div>
+        <div class="vr-num font-display">€10万</div>
+      </div>
+      <div class="value-row" data-w="4">
+        <div class="vr-left"><div class="vr-sub">2019 · 红牛</div></div>
+        <div class="vr-bar"><div class="vr-fill"></div></div>
+        <div class="vr-num font-display">€800万</div>
+      </div>
+      <div class="value-row" data-w="10">
+        <div class="vr-left"><div class="vr-sub">2020 · 多特</div></div>
+        <div class="vr-bar"><div class="vr-fill"></div></div>
+        <div class="vr-num font-display">€2000万</div>
+      </div>
+      <div class="value-row" data-w="30">
+        <div class="vr-left"><div class="vr-sub">2022 · 曼城</div></div>
+        <div class="vr-bar"><div class="vr-fill"></div></div>
+        <div class="vr-num font-display">€6000万</div>
+      </div>
+      <div class="value-row hl" data-w="100">
+        <div class="vr-left"><div class="vr-sub text-accent">2026 · 世界第一</div></div>
+        <div class="vr-bar"><div class="vr-fill" style="background:#6CABDD"></div></div>
+        <div class="vr-num font-display text-accent">€2亿</div>
+      </div>
+    </div>
+
+    <!-- 02 表格后的总结金句 -->
+    <p class="font-serif text-[16px] md:text-lg leading-[1.7] text-ink max-w-3xl font-bold mt-8 md:mt-10">
+      别人用一个职业生涯追的纪录，他用了一个<span class="text-accent">青春期</span>。
+    </p>
+  </div>
+
+</section>
+
+<div class="rule"></div>
+
+
+<!-- (CH.03 表情包已上移到 CH.01 之前，参见文件上方) -->
+
+<!-- CH.04 前导滚动场景：canvas.png 随滚动从左向右移动入画 -->
+<div id="ch02Stage" class="ch02-stage" aria-hidden="true">
+  <img class="ch02-stage__art" src="canvas.png" alt=""/>
+</div>
+
+<!-- ============ CH.04 商业价值 ============ -->
+<section id="ch04" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <div class="grid md:grid-cols-12 gap-4 md:gap-6 items-center">
+    <div class="md:col-span-5">
+      <div class="ch-eyebrow"><span class="bar"></span>第四章 · 商业帝国</div>
+      <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+        连<span class="text-accent">丸子头</span><br/>也能带货
+      </h2>
+      <p class="mt-4 md:mt-5 font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85">
+        代言版图横跨 <strong>16个品类</strong>：Nike用一份 <strong>十年2.4亿美元</strong>把他签下；连只挑超模的 <strong>Dolce &amp; Gabbana</strong>，也把他请上了T台。
+      </p>
+
+      <!-- 收入数据卡：周薪 / 年薪 / 收入构成（先图后文） -->
+      <div class="mt-5 md:mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+        <div class="pay-cell">
+          <div class="pay-tag">WEEKLY</div>
+          <div class="pay-num font-display"><span data-n="52.5" data-dec="1">0</span><span class="pay-unit">万 欧元</span></div>
+          <div class="pay-lab">周薪 · 英超历史最高</div>
+        </div>
+        <div class="pay-cell">
+          <div class="pay-tag">YEARLY</div>
+          <div class="pay-num font-display text-accent"><span data-n="8000">0</span><span class="pay-unit">万 美元</span></div>
+          <div class="pay-lab">年收入 · 含场外代言</div>
+        </div>
+        <div class="pay-cell col-span-2">
+          <div class="pay-tag">BREAKDOWN收入构成</div>
+          <div class="pay-breakdown">
+            <div class="pb-seg" style="width:75%;background:#0B1220"><span>75%</span></div>
+            <div class="pb-seg" style="width:25%;background:#6CABDD"><span>25%</span></div>
+          </div>
+          <div class="pb-legend">
+            <div class="pb-legend__item">
+              <span class="pb-dot" style="background:#0B1220"></span>
+              <span class="pb-legend__lab">球场</span>
+              <span class="pb-legend__val">$6000万</span>
+            </div>
+            <div class="pb-legend__item">
+              <span class="pb-dot" style="background:#6CABDD"></span>
+              <span class="pb-legend__lab">代言</span>
+              <span class="pb-legend__val">$2000万</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-5 md:mt-6 font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85">
+        球场内，他同样是<strong>英超最贵的脑袋</strong> —— 周薪 <strong>52.5万欧元</strong>历史最高，加上场外代言，年入约 <strong class="text-accent">8000万美元</strong>。
+      </p>
+
+      <!-- 过去12个月总收入对比条（从原末尾挪到此处，紧接梅罗对比文字之上） -->
+      <div class="mt-12 md:mt-16">
+        <div class="flex items-baseline justify-between mb-3 md:mb-4">
+          <div class="font-mono text-sm text-accent tracking-[.3em]">过去12个月 · 总收入（美元）</div>
+          <div class="font-mono text-sm text-muted">统计周期为2025年5月-2026年5月</div>
+        </div>
+        <div class="space-y-3">
+          <div class="bar-row" data-w="100">
+            <div class="bar-name"><span class="font-display text-xl">C罗</span><span class="bar-tag">$3.00亿</span></div>
+            <div class="bar-track"><div class="bar-fill" style="background:#0B1220"></div></div>
+          </div>
+          <div class="bar-row" data-w="47">
+            <div class="bar-name"><span class="font-display text-xl">梅西</span><span class="bar-tag">$1.40亿</span></div>
+            <div class="bar-track"><div class="bar-fill" style="background:#6B7280"></div></div>
+          </div>
+          <div class="bar-row" data-w="27">
+            <div class="bar-name"><span class="font-display text-xl text-accent">哈兰德</span><span class="bar-tag text-accent">$0.80亿</span></div>
+            <div class="bar-track"><div class="bar-fill" style="background:#6CABDD"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-5 md:mt-6 font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85">
+        梅罗仍在前面 —— C罗 <strong>3亿</strong>、梅西 <strong>1.4亿</strong>。但哈兰德才 <strong>25岁</strong>，<strong class="text-accent">8000万</strong>的斜率比他们当年更陡。
+      </p>
+      <div class="trend-topic-row mt-12 md:mt-16" aria-label="热搜词条">
+        <span class="trend-topic trend-topic--hot"><span>热</span><em>#哈兰德头绳每根约42元#</em></span>
+        <span class="trend-topic trend-topic--boom"><span>爆</span><em>#哈兰德同款头绳被疯抢#</em></span>
+      </div>
+    </div>
+    <div class="md:col-span-7 overflow-hidden">
+      <img src="haaland_ch04_bun_illustration.webp" alt="哈兰德丸子头插画" class="w-[108%] max-w-none h-auto -translate-x-[4%] object-contain" style="filter:contrast(1.05)" data-save-src="haaland_ch04_bun_illustration.webp" data-save-name="haaland-bun-illustration.webp"/>
+      <div class="meme-save-note">长按图片可保存</div>
+    </div>
+  </div>
+
+  <!-- 中国市场支线（对比条已上移到正文中） -->
+  <div class="mt-10 md:mt-14">
+    <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/75 max-w-2xl">
+      最让品牌方眼前一亮的，是他在<span class="text-accent font-bold">中国市场</span>的支线 —— 王老吉、Nike中国限定、伍佰《挪威的森林》一路BGM入侵；连<strong>90分钟不散的丸子头</strong>都被女网友追着要链接，那根头绳来自他<strong class="text-accent">代言又入股</strong>的挪威品牌Bon Dep，国内已被代购炒到售空。
+    </p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ CH.05 饮食保健 ============ -->
+<section id="ch05" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <div class="max-w-[640px] mx-auto w-full">
+    <!-- 标题 -->
+    <div class="ch-eyebrow"><span class="bar"></span>第五章 · 替父从军</div>
+    <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+      北欧"<span class="text-accent">怪人</span>"的<br/>原始生活
+    </h2>
+
+    <!-- 正文：先讲父亲的故事 → 引出偏执管理 -->
+    <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85 mt-4 md:mt-5">
+      父亲<strong>老哈兰德</strong>当年也效力曼城，2001年被基恩一记重铲毁掉职业生涯。25年后，儿子披着同一件蓝色球衣在英超大杀四方，被中国球迷戏称"<strong class="text-accent">替父从军</strong>"。
+    </p>
+    <p class="font-serif text-[16px] md:text-[17px] leading-[1.75] text-ink/85 mt-3 md:mt-4">
+      或许正因如此，他对身体管理近乎偏执 —— <strong>日摄6000卡</strong>填满高强度训练的消耗、睡前戴<strong>防蓝光眼镜</strong>保证深度睡眠、家里常备 <strong>5万英镑冷疗舱</strong>加快肌肉恢复。
+    </p>
+
+    <!-- 图片（移到文字下方） -->
+    <div class="mt-6 md:mt-8 overflow-hidden">
+      <img src="haaland_ch05_father_trophy_illustration.webp" alt="哈兰德与父亲捧英超奖杯插画" class="w-[108%] max-w-none h-auto -translate-x-[4%] object-contain" style="filter:contrast(1.05) saturate(.9)" data-save-src="haaland_ch05_father_trophy_illustration.webp" data-save-name="haaland-father-trophy-illustration.webp"/>
+      <div class="meme-save-note">长按图片可保存</div>
+    </div>
+
+    <!-- 三组数据（图片下方） -->
+    <div class="grid grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-10 pt-4">
+      <button class="num-row num-pop" type="button" data-title="6000 kcal / day" data-kicker="每日热量摄入" data-body="哈兰德被多家媒体写成“饮食怪人”：高强度训练和比赛消耗巨大，所以他会用接近 6000 千卡的日摄入维持体能。牛心、牛肝这类高蛋白、高铁食物，也是他“原始生活方式”标签的一部分。">
+        <div class="num-big">6000</div>
+        <div class="num-meta"><div class="num-unit">千卡 / 天</div><div class="num-lab">每日热量摄入</div></div>
+      </button>
+      <button class="num-row num-pop" type="button" data-title="£50k" data-kicker="家用冷疗舱" data-body="这不是炫富道具，而是职业球员恢复体系的一环。冷疗舱常用于训练后降温、缓解肌肉酸痛、加快恢复节奏；哈兰德把它搬进家里，正好体现他对身体管理近乎偏执的一面。">
+        <div class="num-big text-accent">£50k</div>
+        <div class="num-meta"><div class="num-unit">5万 英镑</div><div class="num-lab">家用冷疗舱</div></div>
+      </button>
+      <button class="num-row num-pop" type="button" data-title="2001" data-kicker="父辈的恩怨年" data-body="这是英超著名的“复仇铲球”：1997 年，曼联的基恩为了铲倒利兹联的老哈兰德，结果自己十字韧带撕裂；伤倒在地时，老哈兰德以为他在装伤、还过去出言嘲讽。基恩从此怀恨在心，2001 年曼市德比第 85 分钟，他朝着已转投曼城的老哈兰德飞踹而出 —— 那一脚直接终结了老哈兰德的职业生涯。多年后，儿子哈兰德披上同款蓝色曼城球衣疯狂进球，中文互联网就把这段故事戏称为“替父从军”。">
+        <div class="num-big">2001</div>
+        <div class="num-meta"><div class="num-unit">对阵 基恩</div><div class="num-lab">父辈的恩怨年</div></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+
+<!-- ============ CH.06 未来 ============ -->
+<section id="ch06" class="relative min-h-[100dvh] flex flex-col justify-center py-14 md:py-20 px-6 md:px-12">
+
+  <div class="grid md:grid-cols-12 gap-4 md:gap-6">
+    <div class="md:col-span-6 order-2 md:order-1">
+      <div class="ch-eyebrow"><span class="bar"></span>第六章 · 未完待续</div>
+      <h2 class="font-serif font-black leading-[1.25] mt-3 md:mt-4" style="font-size:clamp(32px,4vw,52px)">
+        纪录收割机，<br/><span class="text-accent">未来已来</span>
+      </h2>
+
+      <!-- 时间轴（无框，左侧竖线） -->
+      <ol class="timeline mt-6 md:mt-8">
+        <li><span class="t-year">5岁</span><span class="t-text">立定跳远1.63m，破同年龄世界纪录</span></li>
+        <li><span class="t-year">2019</span><span class="t-text">U20世青赛单场9球，欧洲告示牌点亮</span></li>
+        <li><span class="t-year">2022</span><span class="t-text">登陆英超，首年36球破联赛纪录</span></li>
+        <li><span class="t-year">2024</span><span class="t-text">微博认证"哈宝"，湖边打坐 + 伍佰万人KTV</span></li>
+        <li><span class="t-year">2026</span><span class="t-text">24岁达成300球，金球奖热门候选</span></li>
+        <li><span class="t-year"><span class="text-accent">2034</span></span><span class="t-text">曼城已锁定续约——未来十年都是他的</span></li>
+      </ol>
+    </div>
+
+    <div class="md:col-span-6 order-1 md:order-2">
+      <div class="relative">
+        <img src="haaland_ch06_celebration_illustration.png" alt="哈兰德举臂庆祝插画" class="w-full h-[200px] md:h-[320px] object-cover object-[center_35%]" style="filter:contrast(1.05)" data-save-src="haaland_ch06_celebration_illustration.png" data-save-name="haaland-celebration-illustration.png"/>
+        <div class="absolute -bottom-4 -left-2 md:left-auto md:-right-4 font-display text-accent leading-none" style="font-size:clamp(48px,6vw,96px)">
+          Ro!Ro!Ro!
+        </div>
+      </div>
+      <div class="meme-save-note">长按图片可保存</div>
+    </div>
+  </div>
+
+  <!-- 收束语 -->
+  <div class="mt-10 md:mt-14 max-w-3xl mx-auto text-center">
+    <div class="font-mono text-sm text-accent tracking-[.4em] mb-2">EPILOGUE · 尾声</div>
+    <p class="font-serif text-base md:text-xl leading-[1.6] text-ink">
+      在后梅罗时代，我们不再仅满足于完美的球技，<br/>更渴望看到一个真实、有趣、甚至有点"<span class="text-accent font-black">二</span>"的<strong>活人</strong>。
+    </p>
+  </div>
+</section>
+
+<!-- 末尾声明 -->
+<section class="px-6 md:px-12 py-12 border-t border-border/70">
+  <div class="max-w-3xl mx-auto space-y-4">
+    <div class="pb-2 flex justify-center">
+      <img src="./assets/logo_qqnews_shudu.png" alt="腾讯新闻·数读" width="360" height="28" style="height:28px;width:360px;max-width:none;display:block;object-fit:contain;filter:brightness(0)"/>
+    </div>
+    <p class="text-sm text-muted leading-relaxed font-sans">
+      数据来源：内容综合自新华网、人民网、中新网、腾讯新闻、腾讯体育、新浪体育、澎湃新闻等国内媒体公开报道。
+    </p>
+    <p class="text-sm text-muted leading-relaxed font-sans">
+      AI声明：以上内容由AI辅助生成，经过腾讯新闻人工校验编辑。
+    </p>
+  </div>
+</section>
+
+<!-- 数字解读弹窗 -->
+<div id="numModal" class="num-modal" aria-hidden="true">
+  <div class="num-modal-card" role="dialog" aria-modal="true" aria-labelledby="numModalTitle">
+    <button class="num-modal-close" type="button" aria-label="关闭弹窗">×</button>
+    <div id="numModalKicker" class="num-modal-kicker"></div>
+    <div id="numModalTitle" class="num-modal-title"></div>
+    <p id="numModalBody" class="num-modal-body"></p>
+  </div>
+</div>
+
+<!-- /FILE:index.html -->
+
+</div><!-- /max-width 1440 -->
+
+<!-- ===== STYLE ===== -->
+<style>
+/* FILE:style.css */
+html,body{background:#F5F6F8}
+::selection{background:#6CABDD;color:#fff}
+
+/* 章节页一屏适配 */
+section[id^="ch"]{overflow:hidden;box-sizing:border-box}
+
+/* 进度条 已在inline */
+.dot{width:9px;height:9px;border-radius:999px;background:#0B1220;opacity:.22;transition:.25s;display:block}
+.dot.is-on{opacity:1;background:#6CABDD;transform:scale(1.35)}
+
+/* eyebrow */
+.ch-eyebrow{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.32em;color:#0B1220;text-transform:uppercase;white-space:nowrap}
+.ch-eyebrow .bar{display:inline-block;width:36px;height:2px;background:#6CABDD;flex:none}
+@media(max-width:768px){
+  .ch-eyebrow{letter-spacing:.12em;gap:8px;font-size:14px}
+  .ch-eyebrow .bar{width:24px}
+}
+
+/* 分隔细线 */
+.rule{height:1px;background:linear-gradient(90deg,transparent,#cfd4dc,transparent);margin:0 24px}
+
+/* KPI（无框） */
+.kpi{color:#fff}
+.kpi-num{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;color:#6CABDD}
+.kpi-lab{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.28em;opacity:.85;margin-top:6px;text-transform:uppercase}
+.kpi-num [data-suf],.kpi-num .suf{font-size:.45em;margin-left:4px;color:#fff;opacity:.7;font-weight:500}
+
+/* 弹幕气泡（保留贴纸感，但缩小、去厚阴影） */
+.danmu-row{display:flex;flex-wrap:wrap;gap:8px}
+.danmu{display:inline-block;padding:6px 12px;font-size:14px;border:1.5px solid #0B1220;border-radius:999px;background:#fff;color:#0B1220;line-height:1.2;box-shadow:2px 2px 0 #0B1220;transform:rotate(-1deg);transition:.2s}
+.danmu:hover{transform:rotate(0) translateY(-2px)}
+.danmu-g{background:#6CABDD;color:#0B1220;border-color:#0B1220}
+.danmu-b{background:#6CABDD;color:#0B1220;border-color:#0B1220}
+.danmu-w{background:#fff}
+/* 可点击弹幕 */
+.danmu-info{cursor:pointer;position:relative}
+.danmu-info::after{content:"▾";font-size:14px;margin-left:4px;opacity:.5}
+.danmu-info.is-active{background:#6CABDD;color:#fff;border-color:#0B1220}
+.danmu-info-box{margin-top:8px;padding:10px 14px;border-left:3px solid #6CABDD;background:#f0f6fb;font-size:14px;line-height:1.6;color:#0B1220;font-family:'Noto Serif SC',serif;animation:dInfoIn .25s ease}
+@keyframes dInfoIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* CH.01双轴身体对比 */
+.compare-panel{
+  position:relative;
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) 46px;
+  gap:10px;
+  min-height:460px;
+  padding:18px 8px 190px;
+}
+.compare-stage{
+  position:relative;
+  min-height:420px;
+  border-bottom:3px solid #0B1220;
+  background:
+    linear-gradient(180deg,rgba(108,171,221,.08),rgba(255,255,255,.02)),
+    repeating-linear-gradient(90deg,transparent 0 14px,rgba(11,18,32,.035) 14px 15px);
+  overflow:visible;
+}
+.compare-stage::before{
+  content:"BODY INDEX";
+  position:absolute;left:12px;top:10px;
+  font-family:'Oswald',sans-serif;
+  font-size:42px;line-height:1;
+  color:rgba(11,18,32,.05);
+  letter-spacing:.02em;
+}
+.compare-gridline{
+  position:absolute;left:0;right:0;bottom:var(--p);
+  height:1px;
+  background:rgba(11,18,32,.16);
+}
+.compare-axis{position:relative;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B7280}
+.compare-axis::before{content:"";position:absolute;top:34px;bottom:0;width:2px;background:#0B1220;opacity:.55}
+.compare-axis--height::before{right:6px;background:#6CABDD;opacity:1}
+.compare-axis--speed::before{left:6px;background:#0B1220;opacity:.85}
+.axis-title{
+  position:absolute;top:0;
+  font-size:11px;letter-spacing:.16em;
+  color:#0B1220;white-space:nowrap;
+}
+.compare-axis--height .axis-title{right:0;transform-origin:right top;transform:rotate(-90deg) translateY(-8px)}
+.compare-axis--speed .axis-title{left:0;transform-origin:left top;transform:rotate(90deg) translateY(-8px)}
+.compare-axis span{
+  position:absolute;bottom:var(--p);
+  transform:translateY(50%);
+  line-height:1;
+}
+.compare-axis--height span{right:12px}
+.compare-axis--speed span{left:12px}
+.compare-x-axis{
+  position:absolute;
+  left:0;right:0;bottom:-28px;
+  height:24px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:#6B7280;
+}
+.compare-x-axis .axis-title{
+  top:2px;left:50%;
+  transform:translateX(-50%);
+  color:#0B1220;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  letter-spacing:.08em;
+}
+.compare-x-axis span{
+  position:absolute;top:16px;left:var(--x);
+  transform:translateX(-50%);
+  line-height:1;
+}
+.compare-person{
+  position:absolute;
+  bottom:0;
+  left:var(--x);
+  width:31%;
+  height:var(--h);
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.compare-person--haaland{z-index:3}
+.compare-person--mbappe{z-index:2}
+.compare-person--ronaldo{z-index:2}
+.compare-person img{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 10px rgba(11,18,32,.18));
+}
+.compare-person--haaland img{max-width:78%}
+.compare-person--mbappe img{max-width:98%}
+.compare-person--ronaldo img{max-width:92%}
+.compare-metrics{
+  position:absolute;
+  left:0;right:0;
+  top:calc(100% + 38px);
+  z-index:7;
+  margin:0;
+}
+.compare-metric-card{
+  position:absolute;
+  left:var(--x);
+  top:0;
+  width:min(146px,24.5%);
+  transform:translateX(-50%);
+  min-width:0;
+  padding:23px 5px 8px;
+  text-align:center;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 12px 10px,var(--card-tint,rgba(108,171,221,.12)) 0 22px,transparent 23px),
+    linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.58));
+  border:1px solid rgba(11,18,32,.055);
+  border-radius:8px;
+  box-shadow:0 7px 18px rgba(11,18,32,.055);
+  backdrop-filter:blur(8px);
+  overflow:hidden;
+}
+.compare-metric-card::before{
+  content:none;
+}
+.compare-metric-card::after{
+  content:"";
+  position:absolute;
+  top:8px;right:8px;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--card-accent,#6CABDD);
+  box-shadow:0 0 0 3px var(--card-tint,rgba(108,171,221,.12));
+}
+.compare-metric-card strong{
+  position:absolute;
+  left:8px;
+  top:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:1px 6px 2px;
+  border-radius:999px;
+  background:var(--card-tint,rgba(108,171,221,.12));
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:12px;
+  line-height:1.15;
+  font-weight:800;
+  color:#0B1220;
+  white-space:nowrap;
+}
+.compare-metrics ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:5px;
+}
+.compare-metrics li{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:24px;
+  padding:2px 5px;
+  border:1px solid rgba(11,18,32,.045);
+  border-radius:999px;
+  background:rgba(255,255,255,.48);
+  font-size:clamp(14.5px,1.42vw,16.5px);
+  line-height:1.15;
+  white-space:nowrap;
+  color:#6B7280;
+}
+.compare-metrics b{
+  display:inline;
+  margin-left:3px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(14.5px,1.42vw,16.5px);
+  color:#0B1220;
+  font-weight:700;
+  white-space:nowrap;
+}
+@media(max-width:768px){
+  #ch01{overflow:visible}
+  .compare-panel{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;min-height:310px;padding:10px 0 158px}
+  .compare-stage{min-height:270px}
+  .compare-stage::before{font-size:30px}
+  .compare-axis{font-size:10px}
+  .axis-title{font-size:9px;letter-spacing:.08em}
+  .compare-axis--height .axis-title{right:-2px;transform:rotate(-90deg) translateY(-7px)}
+  .compare-axis--speed .axis-title{left:-2px;transform:rotate(90deg) translateY(-7px)}
+  .compare-x-axis .axis-title{display:block;top:2px;font-size:9px;padding:0}
+  .compare-person{width:34%}
+  .compare-x-axis{bottom:-26px;font-size:10px}
+  .compare-metrics{top:calc(100% + 36px)}
+  .compare-metric-card{width:26%;padding:20px 1px 6px;border-radius:7px;box-shadow:0 5px 12px rgba(11,18,32,.05)}
+  .compare-metric-card::after{top:6px;right:6px;width:5px;height:5px;box-shadow:0 0 0 2px var(--card-tint,rgba(108,171,221,.12))}
+  .compare-metric-card strong{left:5px;top:5px;padding:1px 5px;font-size:10px}
+  .compare-metrics ul{gap:4px}
+  .compare-metrics li{min-height:19px;font-size:10.2px;padding:1px 1px;letter-spacing:-.03em}
+  .compare-metrics b{font-size:10.2px;margin-left:1px}
+}
+
+/* 数字行（CH.05） */
+.num-row{display:flex;flex-direction:column;gap:4px;border:0;border-bottom:2px solid #6CABDD;padding:0 0 8px;background:transparent;text-align:left}
+.num-pop{cursor:pointer;transition:transform .2s ease,background .2s ease;position:relative}
+.num-pop::after{content:"解读 ＋";position:absolute;right:-4px;top:-12px;font-family:'Noto Sans SC',sans-serif;font-size:12px;color:#6CABDD;letter-spacing:.06em;padding:2px 6px;border:1px solid rgba(108,171,221,.45);border-radius:999px;line-height:1;background:#fff;z-index:2}
+.num-pop:hover{transform:translateY(-2px);background:linear-gradient(180deg,transparent,rgba(108,171,221,.08))}
+.num-pop:hover::after{color:#fff;background:#6CABDD;border-color:#6CABDD}
+@media(max-width:768px){.num-pop::after{font-size:11px;padding:2px 5px}}
+.num-pop:focus-visible{outline:2px solid #6CABDD;outline-offset:4px}
+.num-big{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(36px,4vw,56px);line-height:.9;letter-spacing:-.02em;color:#0B1220}
+.num-meta .num-unit{font-family:'JetBrains Mono',monospace;font-size:14px;color:#6B7280;letter-spacing:.16em}
+.num-meta .num-lab{font-size:14px;color:#0B1220;margin-top:2px}
+.num-modal{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(11,18,32,.45);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.num-modal.is-open{opacity:1;pointer-events:auto}
+.num-modal-card{position:relative;width:min(520px,calc(100vw - 48px));background:#fff;border:2px solid #0B1220;box-shadow:10px 10px 0 rgba(11,18,32,.18);padding:24px 24px 22px;transform:translateY(10px) scale(.98);transition:transform .22s ease}
+.num-modal.is-open .num-modal-card{transform:none}
+.num-modal-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:28px;line-height:1;color:#0B1220;cursor:pointer}
+.num-modal-kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.24em;color:#6CABDD;text-transform:uppercase;margin-bottom:8px;padding-right:28px}
+.num-modal-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(36px,6vw,58px);line-height:.95;color:#0B1220;margin-bottom:12px}
+.num-modal-body{font-family:'Noto Serif SC',serif;font-size:16px;line-height:1.75;color:#0B1220}
+
+/* 商业条形图 */
+.bar-row .bar-name{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.bar-row .bar-tag{font-family:'JetBrains Mono',monospace;font-size:14px;color:#0B1220}
+.bar-track{height:14px;background:#E1E6EC;position:relative;overflow:hidden}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+
+/* 时间轴 */
+.timeline{position:relative;padding-left:22px;border-left:2px solid #0B1220}
+.timeline li{position:relative;padding:6px 0 10px 18px;list-style:none;display:flex;gap:12px;align-items:baseline}
+.timeline li::before{content:"";position:absolute;left:-29px;top:14px;width:10px;height:10px;border-radius:999px;background:#fff;border:2px solid #6CABDD}
+.timeline .t-year{font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;min-width:52px;color:#0B1220}
+.timeline .t-text{font-family:'Noto Serif SC',serif;font-size:14px;color:#0B1220;line-height:1.5}
+
+.meme-collage{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(168px,.82fr);
+  grid-template-rows:minmax(150px,auto) minmax(150px,auto) minmax(120px,auto);
+  grid-template-areas:
+    "hero water"
+    "hero zen"
+    "rowing zen";
+  gap:14px;
+  align-items:stretch;
+  padding:4px;
+}
+.meme-collage::before{
+  content:"";
+  position:absolute;
+  left:-14px;right:18px;top:18px;bottom:-14px;
+  border:1px solid rgba(11,18,32,.16);
+  background:repeating-linear-gradient(135deg,rgba(108,171,221,.08) 0 6px,transparent 6px 14px);
+  pointer-events:none;
+}
+.meme-card{
+  position:relative;
+  overflow:hidden;
+  border:2px solid #0B1220;
+  background:#fff;
+  box-shadow:8px 8px 0 rgba(11,18,32,.14);
+  min-height:140px;
+  isolation:isolate;
+}
+.meme-card[data-save-src],
+.meme-card[data-save-src] img,
+.meme-card[data-save-src] video,
+#ch04 [data-save-src],
+#ch05 [data-save-src],
+#ch06 [data-save-src]{
+  -webkit-touch-callout:default;
+  -webkit-user-select:auto;
+  user-select:auto;
+}
+.meme-card::after{
+  content:"";
+  position:absolute;inset:0;z-index:3;
+  background:linear-gradient(180deg,transparent 56%,rgba(11,18,32,.20));
+  pointer-events:none;
+}
+.meme-card--hero{grid-area:hero;min-height:430px;transform:rotate(-.55deg)}
+.meme-card--water{grid-area:water;aspect-ratio:1;transform:translateY(-6px) rotate(1deg)}
+.meme-card--zen{grid-area:zen;min-height:260px;transform:translateY(10px) rotate(-.75deg)}
+.meme-card--rowing{grid-area:rowing;aspect-ratio:16/9;transform:translateX(18px) rotate(.6deg);z-index:2}
+.meme-card .fx-static,
+.meme-card .fx-video{width:100%;height:100%;object-fit:cover}
+.fx-wrap{position:relative;overflow:hidden}
+.fx-overlay{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.fx-wrap.fx-active .fx-overlay{opacity:1}
+.fx-wrap.fx-active img{animation:fxShake .5s ease-in-out 2}
+.fx-gif,.fx-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hot-topic-caption{
+  position:absolute;left:10px;bottom:10px;z-index:4;
+  max-width:calc(100% - 20px);
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 10px;
+  border:1.5px solid rgba(11,18,32,.92);
+  background:rgba(255,255,255,.92);
+  color:#0B1220;
+  box-shadow:2px 2px 0 rgba(11,18,32,.9);
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;font-weight:800;line-height:1.25;
+  letter-spacing:.02em;
+  backdrop-filter:blur(8px);
+}
+.hot-topic-caption span{
+  flex:0 0 22px;
+  min-width:22px;
+  padding:2px 3px;
+  background:#6CABDD;
+  color:#fff;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;font-weight:900;line-height:1;
+  letter-spacing:0;
+  text-align:center;
+}
+.hot-topic-caption .tag-boom{background:#E54545}
+.hot-topic-caption .tag-hot{background:#6CABDD}
+.hot-topic-caption .tag-new{background:#0B1220}
+.hot-topic-caption em{
+  flex:1 1 auto;
+  min-width:0;
+  font-style:normal;
+  overflow-wrap:anywhere;
+}
+.meme-save-note{
+  margin-top:5px;
+  padding-right:4px;
+  text-align:right;
+  color:#6B7280;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:.02em;
+}
+.trend-topic-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 12px;
+  align-items:center;
+}
+.trend-topic{
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  gap:7px;
+  padding:7px 10px 7px 7px;
+  border-left:3px solid #6CABDD;
+  background:linear-gradient(90deg,rgba(108,171,221,.14),rgba(255,255,255,.72));
+  color:#0B1220;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.01em;
+  cursor:default;
+  user-select:none;
+}
+.trend-topic span{
+  flex:0 0 22px;
+  min-width:22px;
+  padding:2px 3px;
+  background:#6CABDD;
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  line-height:1;
+  text-align:center;
+}
+.trend-topic--new{border-left-color:#0B1220;background:linear-gradient(90deg,rgba(11,18,32,.10),rgba(255,255,255,.72))}
+.trend-topic--new span{background:#0B1220}
+.trend-topic--boom{border-left-color:#E54545;background:linear-gradient(90deg,rgba(229,69,69,.13),rgba(255,255,255,.72))}
+.trend-topic--boom span{background:#E54545}
+.trend-topic em{
+  min-width:0;
+  font-style:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:768px){
+  .meme-collage{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+    grid-template-areas:
+      "hero hero"
+      "water zen"
+      "rowing rowing";
+    gap:12px;
+    padding:0;
+  }
+  .meme-collage::before{display:none}
+  .meme-card{box-shadow:5px 5px 0 rgba(11,18,32,.14);transform:none!important;min-height:0}
+  .meme-card--hero{aspect-ratio:16/10}
+  .meme-card--water,.meme-card--zen{aspect-ratio:1}
+  .meme-card--rowing{aspect-ratio:16/9}
+  .hot-topic-caption{left:8px;bottom:8px;padding:6px 8px;font-size:12px;gap:5px}
+  .hot-topic-caption span{flex-basis:20px;min-width:20px;font-size:12px;padding:2px 3px}
+  .meme-save-note{margin-top:4px;padding-right:2px;font-size:10px}
+  .trend-topic-row{gap:8px}
+  .trend-topic{padding:6px 8px 6px 6px;font-size:12px;gap:5px}
+  .trend-topic span{flex-basis:20px;min-width:20px;font-size:12px;padding:2px 3px}
+}
+
+@keyframes fxShake{0%,100%{transform:scale(1)}25%{transform:scale(1.02) rotate(-.5deg)}75%{transform:scale(1.02) rotate(.5deg)}}
+
+/* 火焰效果 */
+.fx-fire{
+  background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(255,60,0,.25),rgba(255,120,0,.1) 50%,transparent 75%);
+  animation:fireGlow 1.2s ease-in-out infinite alternate;
+}
+@keyframes fireGlow{0%{filter:brightness(.9)}100%{filter:brightness(1.3)}}
+.flame{
+  position:absolute;bottom:-10px;width:28px;height:50px;
+  background:radial-gradient(ellipse at center bottom,#ff4500 0%,#ff8c00 40%,#ffd700 70%,transparent 100%);
+  border-radius:50% 50% 30% 30%;
+  filter:blur(4px);
+  animation:flameRise 1.8s ease-out infinite;
+}
+@keyframes flameRise{
+  0%{transform:translateY(0) scale(1) scaleY(1);opacity:.85}
+  50%{transform:translateY(-30px) scale(.8) scaleY(1.2);opacity:.6}
+  100%{transform:translateY(-70px) scale(.4) scaleY(.8);opacity:0}
+}
+
+/* 水花效果 */
+.fx-water{
+  background:radial-gradient(circle at center,rgba(108,171,221,.2),transparent 65%);
+}
+.ripple{
+  position:absolute;top:50%;left:50%;
+  width:20px;height:20px;
+  border:2.5px solid rgba(108,171,221,.6);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:rippleExpand 2.5s ease-out infinite;
+}
+@keyframes rippleExpand{
+  0%{width:20px;height:20px;opacity:.8;border-width:3px}
+  100%{width:220px;height:220px;opacity:0;border-width:1px}
+}
+
+/* 禅意效果 */
+.fx-zen{
+  background:radial-gradient(circle at center,rgba(255,200,0,.12),transparent 60%);
+}
+.halo{
+  position:absolute;top:50%;left:50%;
+  width:85%;aspect-ratio:1;
+  border:3px dashed rgba(255,200,0,.45);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:zenRotate 6s linear infinite;
+}
+.halo-2{
+  width:65%;
+  border:2px solid rgba(255,200,0,.25);
+  animation:zenPulse 3s ease-in-out infinite;
+}
+@keyframes zenRotate{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes zenPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.25}50%{transform:translate(-50%,-50%) scale(1.08);opacity:.5}}
+.spark{
+  position:absolute;font-size:14px;color:rgba(255,200,0,.8);
+  animation:sparkTwinkle 1.5s ease-in-out infinite;
+}
+.spark-1{top:15%;left:20%;animation-delay:0s}
+.spark-2{top:25%;right:15%;animation-delay:.5s}
+.spark-3{bottom:20%;left:50%;animation-delay:1s}
+@keyframes sparkTwinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.is-in{opacity:1;transform:none}
+
+@media (max-width:768px){
+  .danmu{font-size:14px;padding:5px 10px}
+  #anno text{font-size:14px}
+  #anno text[data-k]{font-size:26px}
+}
+/* === 成绩档案CH.02 === */
+.goal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #0B1220;border-bottom:1px solid #E5E7EB}
+.goal-cell{padding:12px 12px 12px 18px;border-right:1px solid #E5E7EB;position:relative}
+.goal-cell:first-child{padding-left:0}
+.goal-cell:last-child{border-right:none}
+.goal-cell.hl{background:linear-gradient(180deg,rgba(108,171,221,.06),transparent)}
+.goal-num{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,48px);line-height:.95;color:#0B1220;letter-spacing:-.02em}
+.goal-num .goal-suf{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:500;margin-left:3px;color:#6B7280;letter-spacing:0;vertical-align:baseline}
+.goal-sub{font-family:'Noto Serif SC',serif;font-size:14px;color:#0B1220;margin-top:2px}
+.goal-lab{font-family:'JetBrains Mono',monospace;font-size:14px;color:#6B7280;letter-spacing:.14em;margin-top:6px;text-transform:uppercase}
+@media(max-width:768px){.goal-grid{grid-template-columns:repeat(2,1fr)}.goal-cell{border-bottom:1px solid #E5E7EB}.goal-cell:nth-child(2n){border-right:none}.goal-cell:nth-child(2n+1){padding-left:0}}
+
+.chase-track{position:relative;height:10px;background:#E1E6EC;border-left:2px solid #0B1220;border-right:2px solid #6CABDD}
+.chase-fill{height:100%;width:0;background:#0B1220;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.chase-fill.is-in{width:var(--w)}
+.chase-tick{position:absolute;top:14px;transform:translateX(-50%)}
+.chase-tick span{display:inline-block;background:#0B1220;color:#fff;font-family:'Oswald',sans-serif;font-size:14px;padding:3px 7px;letter-spacing:.1em;white-space:nowrap}
+.chase-tick::after{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:8px;background:#0B1220;transform:translateX(-50%)}
+.chase-end{position:absolute;right:-2px;top:18px;transform:translateX(50%)}
+.chase-end span{font-family:'Oswald',sans-serif;font-size:14px;color:#6CABDD;letter-spacing:.1em}
+
+/* 身价阶梯 */
+.value-ladder{display:flex;flex-direction:column;gap:6px}
+.value-row{display:grid;grid-template-columns:140px 1fr 100px;gap:18px;align-items:center;padding:6px 0;border-bottom:1px solid #E5E7EB}
+.value-row.hl{border-bottom:2px solid #6CABDD}
+/* 表头：清晰小标签，让用户知道下面每行的"左=年份·俱乐部"、"右=身价" */
+.value-row.vr-head{padding:4px 0 6px;border-bottom:1px solid #0B1220 !important}
+.vr-head .vr-head-text{
+  font-family:'Noto Sans SC',sans-serif !important;
+  font-size:15px !important;
+  letter-spacing:.02em !important;
+  color:#6B7280 !important;
+  font-weight:500;
+  margin-top:0;
+  line-height:1.4;
+}
+.vr-head .vr-head-bar{background:transparent !important;height:auto !important;border:none !important}
+.vr-club{font-size:16px;letter-spacing:.04em;color:#0B1220}
+.vr-sub{font-family:'Noto Sans SC',sans-serif;font-size:15px;color:#0B1220;letter-spacing:.02em;margin-top:0}
+.vr-bar{height:10px;background:#E1E6EC;position:relative;overflow:hidden}
+.vr-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#0B1220;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.vr-num{font-size:18px;color:#0B1220;text-align:right;letter-spacing:-.01em}
+@media(max-width:768px){
+  .value-row{grid-template-columns:1fr 90px;gap:8px}
+  .vr-left{grid-column:1/-1}
+  .vr-bar{grid-column:1}
+  .vr-num{font-size:18px}
+  /* 表头特殊处理：左标题 + 右金额名同一行，跳过中间透明bar槽位 */
+  .value-row.vr-head{grid-template-columns:1fr auto;gap:12px;align-items:baseline}
+  .vr-head .vr-left{grid-column:1;grid-row:1}
+  .vr-head .vr-head-bar{display:none}
+  .vr-head .vr-num{grid-column:2;grid-row:1}
+}
+
+/* 收入 */
+.pay-cell{}
+.pay-tag{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.28em;color:#6B7280;text-transform:uppercase;margin-bottom:8px}
+.pay-num{font-size:clamp(32px,4vw,56px);line-height:.95;font-weight:700;color:#0B1220;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+.pay-unit{font-size:.4em;font-weight:500;color:#6B7280;letter-spacing:.05em}
+.pay-lab{font-family:'Noto Serif SC',serif;font-size:14px;color:#0B1220;margin-top:4px}
+.pay-breakdown{display:flex;height:28px;width:100%}
+/* 条内只显示百分比，居中对齐；金额标签转移到下方图例 .pb-legend，避免窄段被截断 */
+.pb-seg{display:flex;align-items:center;justify-content:center;padding:0 6px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;letter-spacing:.05em;transition:flex-basis .8s ease;white-space:nowrap;overflow:hidden}
+
+/* 收入构成图例：圆点 + 名称 + 金额 */
+.pb-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-family:'Noto Sans SC',sans-serif;font-size:14px;color:#0B1220}
+.pb-legend__item{display:inline-flex;align-items:center;gap:6px}
+.pb-dot{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.pb-legend__lab{color:#6B7280}
+.pb-legend__val{font-family:'JetBrains Mono',monospace;font-weight:600;color:#0B1220;letter-spacing:.02em}
+
+/* ============ 移动端字号保底：所有正文/小标签 ≥ 14px ============ */
+@media(max-width:768px){
+  /* hero滚动提示 */
+  .text-xs{font-size:14px !important}
+  /* 点击气泡 */
+  .meme-tip{font-size:14px !important}
+  /* 章节正文段落：tailwind text-[14px] → 提到15px让视觉明显 ≥14 */
+  .text-\[14px\]{font-size:15px !important;line-height:1.75 !important}
+  /* 弹幕、数据卡片底部说明等小字也保底 */
+  .danmu{font-size:14px !important}
+}
+
+/* ============ HERO SCROLLYTELLING (kick demo) ============ */
+#hero.hero-story{
+  --mx:0; --my:0; --hscroll:0;
+  position:relative;
+  /* 滚动距离：480svh，让视频从容播放 + 末段漫画焦点定格充分停留 */
+  min-height:480svh;
+  background:#F5F6F8;     /* 与页面背景一致，sticky收尾时无突兀边 */
+  overflow:visible;
+  /* 让hero跳出 .mx-auto[max-width:1440] 的限制，铺满整个屏幕 */
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+}
+#hero .hero-sticky{
+  position:sticky;
+  top:0;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+}
+/* hero 底部向下章节白色背景的渐变过渡（消除硬边；只在最底部薄薄一层，避免吃掉 KPI 文字） */
+#hero .hero-sticky::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;
+  height:70px;
+  background:linear-gradient(to bottom,
+    rgba(245,246,248,0) 0%,
+    rgba(245,246,248,0.25) 55%,
+    rgba(245,246,248,0.7) 82%,
+    #F5F6F8 100%);
+  pointer-events:none;
+  z-index:1;  /* 仅压住画面，所有文字（z:30）都在它上面 */
+}
+#hero .painting-frame{
+  position:absolute;inset:0;overflow:hidden;
+  transform:perspective(1200px)
+    rotateX(calc(var(--my) * -1.2deg))
+    rotateY(calc(var(--mx) * 1.5deg));
+  transition:transform 120ms linear;
+  z-index:0;
+}
+#hero .frame-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;background:transparent;
+  transform:translate3d(calc(var(--mx) * -5px), calc(var(--my) * -4px), 0)
+    scale(calc(1 + var(--hscroll) * 0.015));
+  filter:saturate(calc(1.04 - var(--bg-blur,0) * 0.25))
+         contrast(1.02)
+         brightness(calc(1 - var(--bg-blur,0) * 0.30))
+         blur(calc(var(--bg-blur,0) * 8px));
+  transition:filter 80ms linear;
+}
+/* 漫画焦点：渐显 + 放大 + 左移 三动作一体（由 --reveal 0→1同步驱动）。
+   起点（--reveal=0）必须与视频末帧人物像素对齐：
+     - opacity:0（隐形）
+     - 移动端width:130vw + 不位移 = 与背景末帧一致
+   终点（--reveal=1）：
+     - opacity:1
+     - 移动端width:200vw + 左移10vw（让放大后的哈兰德继续居中）  */
+#hero .hero-focus{
+  position:absolute;inset:0;z-index:21;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:var(--reveal, 0);
+}
+/* sharp 和 blur 都装在 .hero-focus-wrap 里，wrapper 负责定位和尺寸；
+   两张 img 用 width:100%;height:auto 共享 wrapper 计算出来的同一组像素尺寸 → 100% 对齐零鬼影 */
+#hero .hero-focus-wrap{
+  position:relative;
+  width:min(96vw, 1100px);
+  display:block;
+  /* 关键：在 flex 父容器(.hero-focus)里禁止被 stretch 撑高，让 wrapper 高度跟 sharp img 走 */
+  flex:0 0 auto;
+  align-self:flex-end;  /* 桌面端贴底；移动端 media query 内会覆盖 */
+}
+#hero .hero-focus-wrap .hero-focus-sharp{
+  display:block;width:100%;height:auto;
+}
+#hero .hero-focus-wrap .hero-focus-blur-overlay{
+  position:absolute;left:0;top:0;
+  display:block;width:100%;height:100%;
+  pointer-events:none;
+  opacity:var(--focus-blur, 0);
+  transition:opacity 0.15s linear;
+}
+@media(max-width:767px){
+  #hero .hero-focus{align-items:center}
+  #hero .hero-focus-wrap{
+    width:calc(130vw + var(--reveal,0) * 70vw);
+    max-width:none;
+    align-self:center;  /* 移动端竖屏垂直居中 */
+    /* 终态额外下移 8vh（reveal=0 时为 0，与视频尾帧位置完全重合；reveal=1 时下移 8vh 让人物更低） */
+    transform:translate(calc(var(--reveal,0) * -10vw), calc(var(--reveal,0) * 8vh));
+  }
+}
+#hero .sequence-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;background:transparent;pointer-events:none;
+  z-index:20;
+}
+/* depth + light + grain：保持demo的金/绿色调，但和hero暗调融合 */
+#hero .depth-layer{
+  position:absolute;inset:0;pointer-events:none;
+  transform:translate3d(calc(var(--mx) * var(--depth-x) * 1px), calc(var(--my) * var(--depth-y) * 1px), 0)
+    scale(var(--depth-scale));
+  transition:transform 120ms linear, opacity 500ms ease;
+}
+#hero .depth-layer--back{
+  --depth-x:-12; --depth-y:-8; --depth-scale:1.06;
+  z-index:2;opacity:.42;
+  background:radial-gradient(ellipse at 22% 28%, rgba(108,171,221,.18), transparent 22%),
+    radial-gradient(ellipse at 70% 18%, rgba(232,198,105,.16), transparent 24%);
+  mix-blend-mode:screen;
+}
+#hero .depth-layer--mid{
+  --depth-x:22; --depth-y:16; --depth-scale:1.02;
+  z-index:4;opacity:calc(.26 + var(--hscroll) * .24);
+  background:linear-gradient(105deg, transparent 0 53%, rgba(13,19,14,.18) 54% 57%, transparent 58%),
+    radial-gradient(ellipse at 57% 65%, rgba(224,177,75,.24), transparent 16%);
+  mix-blend-mode:soft-light;
+}
+#hero .depth-layer--front{
+  --depth-x:46; --depth-y:34; --depth-scale:1.12;
+  z-index:6;
+  /* 去掉底部左右两块黑色暗角蒙层，仅保留极弱的底部渐变 */
+  background:linear-gradient(0deg, rgba(6,6,4,.18), transparent 22%);
+}
+#hero .light-sweep{
+  position:absolute;inset:-30%;z-index:5;pointer-events:none;
+  background:linear-gradient(108deg, transparent 25%, rgba(255,231,164,.2) 43%, transparent 61%);
+  mix-blend-mode:screen;
+  transform:translate3d(calc(-18% + var(--hscroll) * 32%), calc(var(--my) * 10px), 0) rotate(2deg);
+  transition:transform 160ms linear;
+}
+#hero .grain{
+  position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.28;
+  background-image:repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.13) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(98deg, rgba(255,255,255,.06) 0 1px, transparent 1px 6px);
+  mix-blend-mode:overlay;
+}
+/* 暗调遮罩：去掉整画面蒙版，仅在底部加一层柔和渐变保证KPI白字可读 */
+#hero .hero-shade{
+  position:absolute;inset:0;z-index:10;pointer-events:none;
+  background:linear-gradient(180deg, transparent 0%, transparent 60%, rgba(11,18,32,.35) 88%, rgba(11,18,32,.55) 100%);
+}
+/* 移动端竖屏：底部更柔和的渐变过渡到下一章节 */
+@media(max-width:767px) and (orientation:portrait){
+  #hero .hero-shade{
+    background:linear-gradient(180deg, transparent 0%, transparent 55%, rgba(11,18,32,.35) 80%, rgba(11,18,32,.75) 95%, rgba(11,18,32,.92) 100%);
+  }
+  #hero .frame-canvas{background:#0B1220 !important}
+}
+
+/* topbar */
+#hero .hero-topbar{
+  position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 28px);
+  z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;color:rgba(255,255,255,.9);
+}
+@media(min-width:768px){
+  #hero .hero-topbar{padding:0 48px;top:calc(env(safe-area-inset-top) + 70px)}
+}
+
+/* 大标题：画面中下部（避开人脸），t=0~0.55显示 */
+#hero .hero-title{
+  position:absolute;left:0;right:0;top:50%;
+  z-index:30;padding:0 24px;max-width:1100px;
+  opacity:var(--title-opacity, 1);
+  transform:translateY(var(--title-y, 0));
+  transition:opacity 240ms ease, transform 240ms ease;
+  pointer-events:none;
+}
+/* 让文字在复杂视频底图上更清晰：H1改思源宋体后，笔画偏细，加强描边 + 多层阴影 */
+#hero .hero-title-h1{
+  -webkit-text-stroke: 0.8px rgba(0,0,0,.6);
+  text-shadow:
+    0 2px 4px rgba(0,0,0,.65),
+    0 4px 16px rgba(0,0,0,.5),
+    0 0 2px rgba(0,0,0,.9);
+}
+#hero .hero-title-h1 .text-accent{
+  -webkit-text-stroke: 0.8px rgba(0,0,0,.5);
+}
+#hero .hero-title-p{
+  text-shadow:0 1px 3px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.6);
+}
+/* 标题区局部蒙层：仅在文字所在的画面中部加一道径向暗调，避开人物主体 */
+#hero .hero-title::before{
+  content:"";position:absolute;
+  left:-10%;right:-10%;top:-30%;bottom:-40%;
+  z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 90% 70% at 25% 50%, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 40%, transparent 75%);
+}
+@media(min-width:768px){
+  #hero .hero-title{padding:0 48px;top:46%}
+}
+
+/* 「他是哈兰德」+ KPI 数据：整体容器，定位与首屏 H1+P 完全一致（同 top、同 padding、同左对齐） */
+#hero [data-hero-kpi-block]{
+  position:absolute;left:0;right:0;top:50%;
+  z-index:30;padding:0 24px;max-width:1100px;
+  opacity:var(--kpi-opacity, 0);
+  transform:translateY(var(--kpi-y, 24px));
+  transition:opacity 360ms ease, transform 360ms ease;
+  pointer-events:none;
+}
+/* "他是哈兰德" 标题 */
+#hero [data-hero-kpi-h2]{
+  color:#fff;line-height:1.05;letter-spacing:-.01em;
+  font-size:clamp(52px,9.5vw,144px);  /* 与首屏 H1 完全一样的字号 */
+  text-shadow:
+    0 2px 4px rgba(0,0,0,.65),
+    0 4px 16px rgba(0,0,0,.5),
+    0 0 2px rgba(0,0,0,.9);
+  -webkit-text-stroke: 0.8px rgba(0,0,0,.6);
+}
+#hero [data-hero-kpi-h2] .text-accent{
+  color:#6CABDD;
+  -webkit-text-stroke: 0.8px rgba(0,0,0,.5);
+  text-shadow:
+    0 2px 4px rgba(0,0,0,.65),
+    0 4px 16px rgba(0,0,0,.5);
+}
+/* KPI 数据：紧跟在"他是哈兰德"下方（像首屏 P 段落跟在 H1 下方），左对齐 */
+#hero .hero-kpi{
+  margin-top:24px;
+  max-width:520px;
+}
+#hero .hero-kpi-grid{max-width:none;margin:0;text-align:left}
+#hero .hero-kpi .kpi{display:flex;flex-direction:column;align-items:flex-start}
+/* KPI 数字/标签：背景已是球场深色，跟首屏 P 同款柔光阴影即可，无需描边 */
+#hero .hero-kpi .kpi-num{
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.7), 0 4px 14px rgba(0,0,0,.5);
+}
+#hero .hero-kpi .kpi-num [data-suf],
+#hero .hero-kpi .kpi-num .suf{color:#fff;opacity:.92}
+#hero .hero-kpi .kpi-lab{
+  color:rgba(255,255,255,.9);
+  text-shadow:0 1px 4px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.5);
+}
+@media(min-width:768px){
+  #hero [data-hero-kpi-block]{padding:0 48px;top:46%}
+  #hero .hero-kpi{margin-top:32px;max-width:none}
+  #hero .hero-kpi-grid{grid-template-columns:repeat(4,1fr);gap:24px 32px;max-width:1000px}
+}
+/* 滚动提示 */
+#hero .hero-scroll-hint{
+  /* 移到渐变上方（约 90px 处），避开白色渐变区，背景就是深色绿茵地 → 不需要任何处理 */
+  position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);
+  transform:translateX(-50%);z-index:40;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:rgba(255,255,255,.72);
+  opacity:var(--hint-opacity, 1);
+  transition:opacity 260ms ease;
+  pointer-events:none;
+  /* 单层极淡阴影即可 */
+  text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+#hero .hero-scroll-hint svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+#hero .hero-scroll-hint svg{animation:heroBob 1.6s ease-in-out infinite}
+@keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* 移动端微调 */
+@media(max-width:767px){
+  #hero.hero-story{min-height:440svh}
+  #hero .hero-kpi .kpi-num{font-size:clamp(28px,7vw,40px)}
+}
+
+/* ============ CH02 STAGE · canvas.png随滚动从左向右移动入画 ============
+   设计：不用sticky，图就在文档流里占自己原始尺寸的位置；
+   --p由JS根据"图在视口里的滚入进度"写入；
+   图在自己的位置内做横向translateX，不会撑出额外空白。 */
+.ch02-stage{
+  --p:0;
+  position:relative;
+  width:100%;
+  overflow:hidden;        /* 把左/右滑出的部分裁掉，形成"穿越"效果 */
+}
+.ch02-stage__art{
+  display:block;
+  width:100%;       /* 保持原图宽高比，撑满章节宽度 */
+  height:auto;
+  /* 纯水平移动：从屏左外（-100%）到屏右外（100%）*/
+  transform:translate3d(calc(-100% + 200% * var(--p)), 0, 0);
+  user-select:none; pointer-events:none;
+  will-change:transform;
+}
+
+/* prefers-reduced-motion：直接跳到末态 */
+@media(prefers-reduced-motion:reduce){
+  #hero.hero-story{min-height:100svh}
+  #hero .kick-video,#hero .light-sweep,#hero .depth-layer,
+  #hero .hero-title,#hero .hero-kpi{transition:none!important}
+}
+
+/* 章节入场渐变（白屏后第一章浮现，从顶部下落） */
+.ch-fade-in{
+  opacity:0;
+  transform:translateY(-28px);
+  transition:opacity 780ms cubic-bezier(.22,.61,.36,1), transform 780ms cubic-bezier(.22,.61,.36,1);
+  will-change:opacity, transform;
+}
+.ch-fade-in.is-visible{opacity:1; transform:none}
+@media(prefers-reduced-motion:reduce){
+  .ch-fade-in{opacity:1; transform:none; transition:none}
+}
+
+/* /FILE:style.css */
+</style>
+
+<!-- ===== DATA ===== -->
+<script>
+// FILE:data.js
+window.appData={
+  figures:{
+    haaland:{name:'HAALAND',cn:'哈兰德',grad:'gradH',bun:true,
+      d:{height:'1.95',hu:'m',weight:'94',wu:'kg',bf:'5–9',bfu:'%',spd:'36.9',spu:'km/h',s60:'6.64',s60u:'s'}},
+    mbappe:{name:'MBAPPÉ',cn:'姆巴佩',grad:'gradM',bun:false,
+      d:{height:'1.78',hu:'m',weight:'73',wu:'kg',bf:'8–10',bfu:'%',spd:'38.0',spu:'km/h',s60:'6.50',s60u:'s'}},
+    ronaldo:{name:'RONALDO',cn:'C罗',grad:'gradR',bun:false,
+      d:{height:'1.87',hu:'m',weight:'83',wu:'kg',bf:'7',bfu:'%',spd:'34.0',spu:'km/h',s60:'6.62',s60u:'s'}}
+  }
+};
+// /FILE:data.js
+</script>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// FILE:main.js
+(function(){
+  // 进度条 + dots
+  // 章节按DOM物理顺序排列（ch03已上移为第一章）
+  const sections=['hero','ch03','ch01','ch02','ch04','ch05','ch06'].map(id=>document.getElementById(id));
+  const dots=document.querySelectorAll('#dots .dot');
+  function onScroll(){
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    document.getElementById('progress').style.width=(p*100).toFixed(2)+'%';
+    let cur=0;const y=h.scrollTop+h.clientHeight*.35;
+    sections.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});
+    dots.forEach((d,i)=>d.classList.toggle('is-on',i===cur));
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // KPI count-up
+  const kpis=document.querySelectorAll('.kpi-num');
+  const fmt=(n,dec)=>dec?n.toFixed(dec):Math.round(n).toLocaleString();
+  function animateNum(el){
+    if(el.dataset.animated==='1') return;
+    el.dataset.animated='1';
+    const target=parseFloat(el.dataset.n),dec=parseInt(el.dataset.dec||'0'),suf=el.dataset.suf||'';
+    const dur=1400,t0=performance.now();
+    function tick(t){
+      const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      el.innerHTML=fmt(target*e,dec)+'<span class="suf">'+suf+'</span>';
+      if(k<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  // 暴露给 hero scrollytelling 手动触发 hero 内的 KPI
+  window.__animateKpi = animateNum;
+  // 章节内 KPI 仍走 IntersectionObserver；hero 内 KPI 由滚动进度触发
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNum(e.target);io.unobserve(e.target)}}),{threshold:.4});
+  kpis.forEach(k=>{
+    if(k.closest('#hero')) return;          // hero内KPI跳过IO
+    io.observe(k);
+  });
+
+  // reveal + bars
+  const annoG=document.getElementById('anno');
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('is-in');
+      io2.unobserve(e.target);
+    }
+  }),{threshold:.15});
+  document.querySelectorAll('section').forEach(s=>{s.classList.add('reveal');io2.observe(s)});
+
+  if(annoG){
+    const io3=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){annoG.classList.add('show');io3.unobserve(e.target)}
+    }),{threshold:.3});
+    io3.observe(document.getElementById('ch01'));
+  }
+
+  // bars
+  const io4=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.bar-row').forEach(r=>{
+        r.querySelector('.bar-fill').style.width=r.dataset.w+'%';
+      });
+      io4.unobserve(e.target);
+    }
+  }),{threshold:.3});
+  io4.observe(document.getElementById('ch04'));
+
+  // CH.02成绩档案：goal-grid + pay数字count-up
+  const dataNums=document.querySelectorAll('.goal-num[data-n],.goal-sub [data-n],.pay-num [data-n]');
+  let chaseStarted=false;
+  function startChase(){
+    if(chaseStarted)return;
+    chaseStarted=true;
+    document.querySelectorAll('#ch02 .chase-fill').forEach(f=>f.classList.add('is-in'));
+  }
+  const io5=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    const el=e.target,target=parseFloat(el.dataset.n),dec=parseInt(el.dataset.dec||'0');
+    if(el.closest('#ch02'))startChase();
+    const dur=1500,t0=performance.now();
+    (function tick(t){const k=Math.min(1,((t||performance.now())-t0)/dur),v=1-Math.pow(1-k,3);
+      const suf=el.dataset.suf||'';
+      const num=dec?(target*v).toFixed(dec):Math.round(target*v).toLocaleString();
+      el.innerHTML=suf?num+'<span class="goal-suf">'+suf+'</span>':num;
+      if(k<1)requestAnimationFrame(tick)})();
+    io5.unobserve(el);
+  }}),{threshold:.5});
+  dataNums.forEach(n=>io5.observe(n));
+
+  // 追赶进度条 + 身价阶梯
+  const io6=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('.value-row').forEach(r=>{
+      const fill=r.querySelector('.vr-fill');if(!fill)return;
+      const w=parseFloat(r.dataset.w);if(isNaN(w))return;
+      fill.style.width=w+'%';
+    });
+    io6.unobserve(e.target);
+  }}),{threshold:.2});
+  const ch02=document.getElementById('ch02');if(ch02)io6.observe(ch02);
+
+  // 弹幕点击展开信息
+  const danmuInfos=document.querySelectorAll('.danmu-info');
+  const infoBox=document.getElementById('danmuInfoBox');
+  danmuInfos.forEach(d=>{
+    d.addEventListener('click',()=>{
+      const isActive=d.classList.contains('is-active');
+      danmuInfos.forEach(x=>x.classList.remove('is-active'));
+      if(isActive){
+        infoBox.style.display='none';
+      }else{
+        d.classList.add('is-active');
+        infoBox.innerHTML=d.dataset.info;
+        infoBox.style.display='block';
+      }
+    });
+  });
+
+  // CH.05三组数字弹窗解读
+  const numModal=document.getElementById('numModal');
+  const numModalTitle=document.getElementById('numModalTitle');
+  const numModalKicker=document.getElementById('numModalKicker');
+  const numModalBody=document.getElementById('numModalBody');
+  const numModalClose=numModal?numModal.querySelector('.num-modal-close'):null;
+  function closeNumModal(){
+    if(!numModal)return;
+    numModal.classList.remove('is-open');
+    numModal.setAttribute('aria-hidden','true');
+  }
+  document.querySelectorAll('.num-pop').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!numModal)return;
+      numModalTitle.textContent=btn.dataset.title||'';
+      numModalKicker.textContent=btn.dataset.kicker||'';
+      numModalBody.textContent=btn.dataset.body||'';
+      numModal.classList.add('is-open');
+      numModal.setAttribute('aria-hidden','false');
+    });
+  });
+  if(numModal){
+    numModal.addEventListener('click',e=>{if(e.target===numModal)closeNumModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNumModal();});
+  }
+  if(numModalClose)numModalClose.addEventListener('click',closeNumModal);
+
+  // CH.03已上移为第一章：动图默认自动播放，不再依赖弹幕点击触发。
+  ['fxWALOVI','fxWater','fxZen','fxRowing'].forEach(id=>{
+    const wrap = document.getElementById(id);
+    if(!wrap) return;
+    wrap.classList.add('fx-active');
+    wrap.style.cursor='default';
+    const staticImg=wrap.querySelector('.fx-static');
+    const video=wrap.querySelector('.fx-video');
+    if(staticImg) staticImg.style.visibility='hidden';
+    if(video){
+      video.style.display='';
+      video.muted=true;
+      video.playsInline=true;
+      video.play().catch(()=>{});
+    }
+  });
+
+  // 长按保存：第一章动图 + 第四章、第五章、第六章图片
+  document.querySelectorAll('#ch03 .meme-card[data-save-src],#ch04 [data-save-src],#ch05 [data-save-src],#ch06 [data-save-src]').forEach(card=>{
+    let timer=null,startX=0,startY=0,didSave=false;
+    const clear=()=>{
+      if(timer){
+        clearTimeout(timer);
+        timer=null;
+      }
+    };
+    const save=()=>{
+      clear();
+      didSave=true;
+      const src=card.dataset.saveSrc;
+      if(!src)return;
+      const a=document.createElement('a');
+      a.href=src;
+      a.download=card.dataset.saveName||src.split('/').pop()||'haaland-media';
+      a.rel='noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    const start=(x,y)=>{
+      didSave=false;
+      startX=x;
+      startY=y;
+      clear();
+      timer=setTimeout(save,650);
+    };
+    const move=(x,y)=>{
+      if(Math.abs(x-startX)>10||Math.abs(y-startY)>10)clear();
+    };
+    card.addEventListener('touchstart',e=>{
+      if(e.touches.length!==1)return;
+      start(e.touches[0].clientX,e.touches[0].clientY);
+    },{passive:true});
+    card.addEventListener('touchmove',e=>{
+      if(e.touches.length!==1)return;
+      move(e.touches[0].clientX,e.touches[0].clientY);
+    },{passive:true});
+    card.addEventListener('touchend',clear,{passive:true});
+    card.addEventListener('touchcancel',clear,{passive:true});
+    card.addEventListener('mousedown',e=>start(e.clientX,e.clientY));
+    card.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+    card.addEventListener('mouseup',clear);
+    card.addEventListener('mouseleave',clear);
+    card.addEventListener('contextmenu',e=>{
+      if(didSave){
+        e.preventDefault();
+        didSave=false;
+      }
+    });
+  });
+})();
+// /FILE:main.js
+</script>
+
+<!-- ===== HERO SCROLLYTELLING SCRIPT ===== -->
+<script>
+// FILE:hero-scroll.js
+(function(){
+  const hero = document.getElementById('hero');
+  if(!hero) return;
+  const stage = hero.querySelector('[data-stage]');
+  const canvas = hero.querySelector('[data-sequence-canvas]');
+  const frameCanvas = hero.querySelector('[data-frame-canvas]');
+  if(!stage || !canvas || !frameCanvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const fctx = frameCanvas.getContext('2d');
+  const starBall = new Image();
+  starBall.src = 'soccer.png';
+
+  // ========== 帧序列预加载（从 hero_kick.mp4 抽帧而来，零解码开销） ==========
+  const FRAME_COUNT = 97;
+  const frames = new Array(FRAME_COUNT);
+  let framesLoaded = 0;
+  let lastDrawnFrame = -1;
+
+  function pad3(n){ return ('00' + n).slice(-3); }
+
+  // 横竖屏分别加载不同帧序列：竖屏用 9:16 的 portrait 帧、横屏用 16:9 帧
+  const isPortraitViewport = window.innerHeight > window.innerWidth;
+  const FRAMES_DIR = isPortraitViewport ? 'assets/hero-frames-portrait/' : 'assets/hero-frames/';
+  for(let i=0;i<FRAME_COUNT;i++){
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = ()=>{ framesLoaded++; if(framesLoaded === 1){ drawFrame(0); } };
+    img.onerror = ()=>{ /* 容错：单帧失败不影响整体 */ };
+    img.src = FRAMES_DIR + 'f_' + pad3(i+1) + '.jpg';
+    frames[i] = img;
+  }
+
+  let targetX = 0, targetY = 0;
+  let cameraX = 0, cameraY = 0;
+  let scrollProgress = 0;
+
+  const clamp = (v,a,b)=>Math.min(Math.max(v,a),b);
+  const lerp  = (a,b,t)=>a+(b-a)*t;
+  const smoothstep = (e0,e1,v)=>{const t=clamp((v-e0)/(e1-e0),0,1); return t*t*(3-2*t);};
+
+  function resizeCanvas(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = stage.getBoundingClientRect();
+    const w = Math.round(rect.width  * dpr);
+    const h = Math.round(rect.height * dpr);
+    if(canvas.width !== w || canvas.height !== h){
+      canvas.width = w; canvas.height = h;
+    }
+    if(frameCanvas.width !== w || frameCanvas.height !== h){
+      frameCanvas.width = w; frameCanvas.height = h;
+      lastDrawnFrame = -1;
+    }
+  }
+
+  // 把当前帧画到frameCanvas上（object-fit: cover，object-position: center 30%）
+  function drawFrame(i){
+    if(i === lastDrawnFrame) return;
+    let img = frames[i];
+    if(!img || !img.complete || img.naturalWidth === 0){
+      let fallback = -1;
+      for(let k=i;k>=0;k--){ if(frames[k]&&frames[k].complete&&frames[k].naturalWidth>0){fallback=k;break;} }
+      if(fallback < 0){
+        for(let k=i+1;k<FRAME_COUNT;k++){ if(frames[k]&&frames[k].complete&&frames[k].naturalWidth>0){fallback=k;break;} }
+      }
+      if(fallback < 0) return;
+      i = fallback;
+      img = frames[i];
+    }
+    const cw = frameCanvas.width, ch = frameCanvas.height;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    // cover 满铺无边；竖屏视口里把人物锚定到 28%（与 hero-focus 漫画特写位置对齐），横屏 30%
+    const isPortrait = ch > cw;
+    const scale = Math.max(cw/iw, ch/ih);
+    const dw = iw * scale, dh = ih * scale;
+    const dx = (cw - dw) / 2;
+    const dy = isPortrait ? (ch - dh) * 0.28 : (ch - dh) * 0.30;
+    fctx.clearRect(0,0,cw,ch);
+    fctx.drawImage(img, dx, dy, dw, dh);
+    lastDrawnFrame = i;
+  }
+
+  function updateScroll(){
+    const rect = hero.getBoundingClientRect();
+    const travel = Math.max(hero.offsetHeight - window.innerHeight, 1);
+    scrollProgress = clamp(-rect.top / travel, 0, 1);
+    hero.style.setProperty('--hscroll', scrollProgress.toFixed(4));
+
+    // 大标题：滚动0~0.20段保持完整，0.30~0.45平滑淡出
+  const titleOp  = 1 - smoothstep(0.30, 0.45, scrollProgress);
+    const titleY   = -smoothstep(0, 0.30, scrollProgress) * 24;
+    hero.style.setProperty('--title-opacity', titleOp.toFixed(3));
+    hero.style.setProperty('--title-y', titleY.toFixed(1)+'px');
+
+    // KPI显示窗口：0.34~0.48渐入后一直保持显示到末段（与漫画焦点共存）
+    const kpiOp = smoothstep(0.34, 0.48, scrollProgress);
+    const kpiY  = (1 - smoothstep(0.34, 0.48, scrollProgress)) * 24;
+    hero.style.setProperty('--kpi-opacity', kpiOp.toFixed(3));
+    hero.style.setProperty('--kpi-y', kpiY.toFixed(1)+'px');
+    if(scrollProgress >= 0.34 && !hero.dataset.kpiFired){
+      hero.dataset.kpiFired = '1';
+      const fn = window.__animateKpi;
+      if(typeof fn === 'function'){
+        hero.querySelectorAll('.hero-kpi .kpi-num').forEach(el=>fn(el));
+      }
+    }
+
+    // 漫画焦点：背景0.70~0.85渐进模糊+轻微暗化；人物在0.78~0.85用clip-path圆形扩张揭开（无opacity变化）
+    const blurT   = smoothstep(0.70, 0.85, scrollProgress);
+    const revealT = smoothstep(0.78, 0.85, scrollProgress);
+    // 左侧人物模糊：等 reveal 完成（0.85）+ 再缓冲一点点，从 0.88 开始到 1.0 渐进模糊
+    // 这样"放大完成→左侧才开始糊"，避免一出现就模糊
+    const focusBlurT = smoothstep(0.88, 1.00, scrollProgress);
+    hero.style.setProperty('--bg-blur', blurT.toFixed(3));
+    hero.style.setProperty('--reveal', revealT.toFixed(3));
+    hero.style.setProperty('--focus-blur', focusBlurT.toFixed(3));
+
+    // 滚动提示：一直显示，直到数据 bar(KPI) 开始出现时同步淡出（0.34~0.42 与 KPI 渐入窗口对齐）
+    const hintOp = 1 - smoothstep(0.34, 0.42, scrollProgress);
+    hero.style.setProperty('--hint-opacity', hintOp.toFixed(3));
+  }
+
+  function syncFrameToScroll(){
+    // 0~0.70播完视频；0.70~1.0末帧定格（其中0.70~0.85渐进模糊，0.85~1.0焦点画面停留）
+    const VIDEO_END = 0.70;
+    const t = clamp(scrollProgress / VIDEO_END, 0, 1);
+    const idx = Math.round(t * (FRAME_COUNT - 1));
+    drawFrame(idx);
+  }
+
+  function drawImpactOverlay(){
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+
+    // 视频和KPI都收尾后（0.86）才开始白蒙过渡，避免节奏抢戏
+  const appear = smoothstep(0.86, 0.90, scrollProgress);
+    const cover  = smoothstep(0.88, 0.96, scrollProgress);
+    if(appear <= 0) return;
+
+    // 飞入路径：从屏幕右侧外水平方向飞向画面中心
+    // 起点在视口右边缘之外，纵向居中（略偏上 48%，更符合视觉舒适区）
+    const startX = w * 1.15;  // 略超出右边界
+    const startY = h * 0.48;
+    const x = lerp(startX, w * 0.5, cover);
+    const y = lerp(startY, h * 0.5, cover);
+    const startR = Math.min(w, h) * 0.10;
+    // 最大半径放到短边的 0.78（直径 ≈ 156% 短边），球大幅溢出视口，视觉上贴满整屏
+    const endR = Math.min(w, h) * 0.78;
+    const radius = lerp(startR, endR, Math.pow(cover, 1.5));
+
+    // 白蒙已禁用：改用模糊背景 + 主体特写实现漫画分镜效果
+    // const veil = smoothstep(0.90, 0.99, scrollProgress);
+    // if(veil > 0){ ctx.fillStyle = 'rgba(245,246,248,'+veil.toFixed(3)+')'; ctx.fillRect(0, 0, w, h); }
+
+    // 足球已隐藏（用户要求）：保留白蒙作为接入下一章节的过渡
+  void x; void y; void radius; // 保留计算避免后续接入时再算一遍
+  }
+
+  function frame(){
+    cameraX += (targetX - cameraX) * 0.08;
+    cameraY += (targetY - cameraY) * 0.08;
+    hero.style.setProperty('--mx', cameraX.toFixed(3));
+    hero.style.setProperty('--my', cameraY.toFixed(3));
+
+    updateScroll();
+    syncFrameToScroll();
+    drawImpactOverlay();
+    requestAnimationFrame(frame);
+  }
+
+  // 鼠标视差
+  window.addEventListener('pointermove', (e)=>{
+    targetX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, {passive:true});
+
+  // resize
+  let resizeTO;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(resizeTO);
+    resizeTO = setTimeout(resizeCanvas, 80);
+  });
+
+  resizeCanvas();
+  updateScroll();
+  requestAnimationFrame(frame);
+})();
+// /FILE:hero-scroll.js
+</script>
+
+<!-- ===== CH02 STAGE 滚动驱动（canvas.png 从左滑入到右滑出） ===== -->
+<script>
+(function(){
+  const stage = document.getElementById('ch02Stage');
+  if(!stage) return;
+  const clamp = (v,a,b)=>Math.min(Math.max(v,a),b);
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const rect = stage.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    // 进度0 = 图顶刚到视口底部；进度1 = 图底刚离开视口顶部
+    // 公式：(vh - rect.top) / (vh + rect.height) ，并clamp到 [0,1]
+    const p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+    stage.style.setProperty('--p', p.toFixed(4));
+  }
+  window.addEventListener('scroll', ()=>{
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<!-- ===== 章节入场渐变 ===== -->
+<script>
+(function(){
+  var nodes = document.querySelectorAll('[data-ch-fade]');
+  if(!nodes.length) return;
+  if(!('IntersectionObserver' in window)){
+    nodes.forEach(function(n){ n.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  nodes.forEach(function(n){ io.observe(n); });
+})();
+</script>
+
+<!-- 灯塔上报：PV + 滚动 50%/100% -->
+<script src="./report.js"></script>
+
+</body>
+</html>
